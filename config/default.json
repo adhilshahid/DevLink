@@ -1,0 +1,7 @@
+{
+    "mongoURI": "mongodb+srv://adsh:adsh@devconnector.tywiljg.mongodb.net/?appName=DevConnector",
+
+    "jwtSecret": "mysecrettoken",
+    "githubClientId": "Ov23liu22em7REbfaa5f",
+    "githubSecret": "4a5e08e993d358338c11693716160a61a40d619e"
+}
