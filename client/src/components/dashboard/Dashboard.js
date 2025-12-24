@@ -4,6 +4,7 @@ import { connect } from 'react-redux'
 import Spinner from '../layout/Spinner'
 import { getCurrentProfile } from '../../actions/profile'
 import { Link } from 'react-router-dom'
+import DashboardActions from './DashboardActions'
 
 const Dashboard = ({ getCurrentProfile, auth, profile: { profile, loading } }) => {
   useEffect(() => {
@@ -13,17 +14,18 @@ const Dashboard = ({ getCurrentProfile, auth, profile: { profile, loading } }) =
   return loading && profile === null ? (
     <Spinner />
   ) : <Fragment>
-    <h1 className='container large text-primary '>Dashboard</h1>
-    <p className='lead container'>
+    <h1 className='large text-primary'>Dashboard</h1>
+    <p className='lead'>
       <i className='fas fa-user'></i> Welcome {auth.user && auth.user.name}
     </p>
     {profile !== null ? (
       <Fragment>
+        <DashboardActions />
         <h2>Your Profile</h2>
       </Fragment>
     ) : (
       <Fragment>
-        <p className='container'>You have not yet set up a profile, please add some info</p>
+        <p>You have not yet set up a profile, please add some info</p>
         <Link to='/create-profile' className='btn btn-primary my-1 container'>
           Create Profile
         </Link>
@@ -39,6 +41,7 @@ Dashboard.propTypes = {
   profile: PropTypes.object.isRequired,
 
 }
+
 
 const mapStateToProps = state => ({
   auth: state.auth,

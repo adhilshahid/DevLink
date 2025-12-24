@@ -10,6 +10,8 @@ import { loadUser } from './actions/auth';
 import setAuthToken from './utils/setAuthToken';
 import Dashboard from './components/dashboard/Dashboard';
 import PrivateRoute from './components/routing/PrivateRoute';
+import CreateProfile from './components/profile-forms/CreateProfile';
+import EditProfile from './components/profile-forms/EditProfile';
 
 //Redux
 import { Provider } from 'react-redux';
@@ -32,20 +34,31 @@ const App = () => {
       <Router>
         <Fragment>
           <Navbar />
-          <Alert />
+          <div className='container'><Alert /></div>
+
           <Routes>
             <Route exact path='/' element={<Landing />} />
-            <Route exact path='/register' element={<Register />} />
-            <Route exact path='/login' element={<Login />} />
+
+            <Route exact path='/register' element={<div className='container'><Register /></div>} />
+            <Route exact path='/login' element={<div className='container'><Login /></div>} />
             <Route exact path='/dashboard' element={<PrivateRoute />}>
-              <Route exact path='' element={<Dashboard />} />
+              <Route exact path='' element={<div className='container'><Dashboard /></div>} />
             </Route>
-            <Route path='*' element={ <h1>404 Not Found</h1>
+            <Route exact path='/create-profile' element={<PrivateRoute />}>
+              <Route exact path='' element={<div className='container'><CreateProfile /></div>} />
+            </Route>
+            <Route exact path='/edit-profile' element={<PrivateRoute />}>
+              <Route exact path='' element={<div className='container'><EditProfile /></div>} />
+            </Route>
+            <Route path='*' element={<h1>404 Not Found</h1>
+
             } />
+
           </Routes>
+
         </Fragment>
       </Router>
-    </Provider>
+    </Provider >
   )
 }
 
