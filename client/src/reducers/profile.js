@@ -1,4 +1,4 @@
-import { GET_PROFILE, PROFILE_ERROR, CLEAR_PROFILE } from '../actions/types';
+import { GET_PROFILE, PROFILE_ERROR, CLEAR_PROFILE, UPDATE_PROFILE } from '../actions/types';
 
 const initialState = {
   profile: null,
@@ -17,6 +17,7 @@ export default function profileReducer(state = initialState, action) {
         profile: payload,
         loading: false
       };
+
 
     case 'PROFILE_ERROR':
       return {
