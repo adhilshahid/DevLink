@@ -12,6 +12,7 @@
   "author": "Adhil Shahid",
   "license": "ISC",
   "dependencies": {
+    "@craco/craco": "^7.1.0",
     "ajv": "^8.17.1",
     "ajv-keywords": "^5.1.0",
     "bcryptjs": "^3.0.3",
@@ -22,6 +23,7 @@
     "jsonwebtoken": "^9.0.2",
     "mongoose": "^9.0.0",
     "request": "^2.88.2",
+    "url": "^0.11.4",
     "uuid": "^13.0.0"
   },
   "devDependencies": {

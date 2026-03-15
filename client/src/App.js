@@ -13,6 +13,8 @@ import PrivateRoute from './components/routing/PrivateRoute';
 import CreateProfile from './components/profile-forms/CreateProfile';
 import EditProfile from './components/profile-forms/EditProfile';
 import AddExperience from './components/profile-forms/AddExperience';
+import AddEducation from './components/profile-forms/AddEducation';
+import Profiles from './components/profiles/Profiles';
 
 //Redux
 import { Provider } from 'react-redux';
@@ -42,6 +44,9 @@ const App = () => {
 
             <Route exact path='/register' element={<div className='container'><Register /></div>} />
             <Route exact path='/login' element={<div className='container'><Login /></div>} />
+            <Route exact path='/profiles' element={<div className='container'><profiles /></div>} />
+
+            
             <Route exact path='/dashboard' element={<PrivateRoute />}>
               <Route exact path='' element={<div className='container'><Dashboard /></div>} />
             </Route>
@@ -54,7 +59,11 @@ const App = () => {
             <Route exact path='/add-experience' element={<PrivateRoute />}>
               <Route exact path='' element={<div className='container'><AddExperience /></div>} />
             </Route>
+            <Route exact path='/add-education' element={<PrivateRoute />}>
+              <Route exact path='' element={<div className='container'><AddEducation /></div>} />
+            </Route>
             <Route path='*' element={<h1>404 Not Found</h1>
+
 
             } />
 

@@ -3,10 +3,10 @@ import { Link, useNavigate } from 'react-router-dom'
 import PropTypes from 'prop-types'
 import { connect } from 'react-redux'
 import { addExperience } from '../../actions/profile'
-import { set } from 'mongoose'
 
 
-const AddExperience = props => {
+
+const AddExperience = ({ addExperience }) => {
 
     const navigate = useNavigate();
 
@@ -39,7 +39,11 @@ const AddExperience = props => {
                 positions that you have had in the past
             </p>
             <small>* = required field</small>
-            <form class="form">
+            <form class="form" onSubmit={e => { 
+                e.preventDefault(); // prevent page reload
+                addExperience(formData); // call the action 
+                navigate('/dashboard'); // navigate to dashboard
+            }}>
                 <div class="form-group">
                     <input type="text" placeholder="* Job Title" name="title" value={title} onChange={e => onChange(e)} required />
                 </div>
@@ -69,10 +73,10 @@ const AddExperience = props => {
                         cols="30"
                         rows="5"
                         placeholder="Job Description"
-                    ></textarea>
+                    value={description} onChange={e => onChange(e)}></textarea>
                 </div>
                 <input type="submit" class="btn btn-primary my-1" />
-                <a class="btn btn-light my-1" href="dashboard.html">Go Back</a>
+                <Link class="btn btn-light my-1" to="/dashboard">Go Back</Link>
             </form>
 
         </Fragment>

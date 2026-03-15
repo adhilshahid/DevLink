@@ -150,7 +150,11 @@ router.get('/user/:user_id', async (req, res) => {
 router.delete('/', auth, async (req, res) => {
 
     try {
-        console.log(req.user);
+
+        // Remove user posts
+        await Post.deleteMany({ user: req.user.id });
+        // Remove profile and user
+
         await Profile.findOneAndDelete({ user: req.user.id }); //delete profile 
         await User.findOneAndDelete({ _id: req.user.id });//delete user as well
 
